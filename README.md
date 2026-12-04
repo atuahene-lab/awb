@@ -21,7 +21,7 @@ While accredited firms are still required for final official certificates, facto
 1. Split Marketplace Commission (15%–20% Take Rate): We add an 8% service/escrow fee to the factory’s booking and deduct a 12% commission from the auditor’s payout—keeping pricing transparent while both sides win financially.
 2. Factory Readiness SaaS ($99–$299/month): Recurring subscriptions for factories to manage Corrective Action Plans (CAPs), store compliance documents, and share verified readiness passports with international buyers.
 3. Enterprise Brand Portals ($1,000–$5,000/month): Annual dashboards allowing retail brands and sourcing agents to monitor pre-audit scores and supplier risk across their entire supply chain.
-4. Pro Auditor Tier & Add-Ons ($39–$79/month): Optional paid memberships for priority search placement, AI report-drafting tools, and per-audit liability insurance referrals.
+4. Pro Auditor Tier & Add-Ons ($39–$79/month): Optional paid memberships for priority search placement, and per-audit liability insurance referrals.
    
 ## Go-To-Market & Traction Strategy ## 
 We are launching with a zero-overhead, Python-built matching MVP focused on a single high-density manufacturing hub first—onboarding independent auditors who are eager for higher daily rates and using them to bring their existing factory networks onto the platform.
