@@ -563,30 +563,20 @@ def render_readiness_cap_tracker_view() -> None:
 
 def main() -> None:
     """Main entry point combining View 1, View 2, and View 3 into three tabs."""
-    # Branded top banner so the platform identity stands out clearly above the three tabs
+    # Centered top banner with brand name on top and slogan directly underneath
     with st.container(border=True):
-        brand_left, brand_right = st.columns([4, 1])
-        with brand_left:
-            st.markdown("## 🛡️ Auditors-Without-Borders (awb)")
-            # st.markdown(
-                # "**Marketplace & Readiness**" #— Direct matching between factories and APSCA-verified independent compliance auditors"
-            )
-       with brand_center:
-            "**Marketplace & Readiness**"
-            # st.caption("3-Tab Platform")
-            # st.markdown("**Booking • Portal • CAPs**")
-            
-    auditors_df = load_auditors()
-    _init_auditor_portal_state(auditors_df)
-
-    tab_factory, tab_auditor, tab_readiness = st.tabs(
-        [
-            "Factory Booking & Discovery",
-            "Auditor Portal & Pro Tier",
-            "Factory Readiness & CAP Tracker",
-        ]
-    )
-
+        st.markdown(
+            """
+            <div style="text-align: center; padding: 0.25rem 0;">
+                <h2 style="margin: 0 0 0.35rem 0;">🛡️ Auditors-Without-Borders (awb)</h2>
+                <p style="margin: 0; font-size: 1.05rem;">
+                    <strong>Marketplace &amp; Readiness</strong> — Direct matching between factories
+                    and APSCA-verified independent compliance auditors
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
     with tab_factory:
         render_factory_booking_view(auditors_df=auditors_df)
 
