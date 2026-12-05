@@ -569,8 +569,7 @@ def main() -> None:
         with brand_left:
             st.markdown("## 🛡️ Auditors Without Borders (`awb`)")
             st.markdown(
-                "**Marketplace & Readiness** # — Direct matching between factories and "
-                "APSCA-verified independent compliance auditors"
+                "**Marketplace & Readiness**" #— Direct matching between factories and APSCA-verified independent compliance auditors"
             )
         with brand_right:
             st.caption("3-Tab Platform")
