@@ -1,10 +1,10 @@
-# ==============================================================================
+# ============================================================================================
 # PART 1: Setup, Data Loader & Sidebar Filters (app.py — Part 1)
 # What this code achieves: This code imports required packages, sets up the
 # Streamlit page layout, loads and cleans the auditor CSV from data/auditors.csv,
 # and builds the sidebar filters where a factory chooses location coordinates,
 # compliance standard, language, audit duration, sort order, and insurance.
-# ==============================================================================
+# ============================================================================================
 
 import pandas as pd
 import streamlit as st
@@ -101,12 +101,12 @@ def render_sidebar_filters(auditors_df: pd.DataFrame) -> dict:
     }
 
 
-# ==============================================================================
+# ===========================================================================================
 # PART 2: Factory Booking & Discovery View (app.py — Part 2)
 # What this code achieves: This code filters and sorts verified auditors using
 # matching.py, applies any live rate/Pro/availability updates saved in the
 # session, displays transparent pricing cards, and records booking requests.
-# ==============================================================================
+# ==========================================================================================
 
 def _apply_session_auditor_updates(auditors_df: pd.DataFrame) -> pd.DataFrame:
     """Merge any session edits from the Auditor Portal into the auditor table."""
@@ -246,12 +246,12 @@ def render_factory_booking_view(auditors_df: pd.DataFrame | None = None) -> None
         st.dataframe(pd.DataFrame(st.session_state["booking_requests"]), use_container_width=True)
 
 
-# ==============================================================================
+# ==========================================================================================
 # PART 3A: Auditor Portal & Pro Tier Controls (app.py — Part 3A)
 # What this code achieves: This code initializes session profile state for
 # auditors and provides controls to toggle booking availability, adjust daily
 # rates, enable Pro Tier placement, and opt into $25/day liability insurance.
-# ==============================================================================
+# =========================================================================================
 
 def _init_auditor_portal_state(auditors_df: pd.DataFrame) -> None:
     """Initialize editable auditor settings in Streamlit session state once."""
@@ -340,12 +340,12 @@ def render_auditor_portal_view(auditors_df: pd.DataFrame) -> str:
     return selected_id
 
 
-# ==============================================================================
+# ==============================================================================================
 # PART 3B: Auditor Payout Preview & Roster Summary (app.py — Part 3B)
 # What this code achieves: This code previews the selected auditor's net payout
 # for a sample 2-day audit after the 12% commission and optional $25/day
 # insurance, and displays a roster status table for the active session.
-# ==============================================================================
+# =============================================================================================
 
 def _render_auditor_payout_preview(current: dict) -> None:
     """Display sample 2-day payout math and current profile summary."""
@@ -387,12 +387,12 @@ def _render_auditor_payout_preview(current: dict) -> None:
     st.dataframe(pd.DataFrame(summary_rows), use_container_width=True)
 
 
-# ==============================================================================
+# ==================================================================================================
 # PART 4A: Factory Readiness Passport & CAP Setup (app.py — Part 4A)
 # What this code achieves: This code initializes sample Corrective Action Plans
 # (CAPs) in session state and renders the Readiness Passport score, status,
 # and progress bar for the selected factory and $99-$299/month SaaS tier.
-# ==============================================================================
+# ==================================================================================================
 
 def _init_readiness_state() -> None:
     """Initialize mock Factory Readiness Passports and CAP items once per session."""
@@ -466,11 +466,11 @@ def _render_readiness_passport(factory_name: str, saas_tier: str, factory_caps: 
     return readiness_score
 
 
-# ==============================================================================
+# ===============================================================================================
 # PART 4B: Interactive CAP Tracker & Add CAP Form (app.py — Part 4B)
 # What this code achieves: This code lets users filter CAPs by facility, preview
 # $99-$299/month SaaS plans, update existing CAP statuses, and log new CAPs.
-# ==============================================================================
+# ==============================================================================================
 
 def render_readiness_cap_tracker_view() -> None:
     """Render View 3: $99-$299/mo SaaS Factory Readiness Passport & CAP Tracker."""
@@ -555,11 +555,11 @@ def render_readiness_cap_tracker_view() -> None:
                     st.rerun()
 
 
-# ==============================================================================
+# ====================================================================================================
 # MAIN ENTRY POINT: Single 3-Tab Application Wiring
 # What this code achieves: This code sets the main app header, initializes shared
 # session state once, and renders all three views inside Streamlit tabs.
-# ==============================================================================
+# ===================================================================================================
 
 def main() -> None:
     """Main entry point combining View 1, View 2, and View 3 into three tabs."""
