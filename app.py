@@ -13,7 +13,7 @@ from matching import calculate_booking_pricing, filter_and_sort_auditors
 
 # Configure page metadata and wide layout once at module startup
 st.set_page_config(
-    page_title="Audits-Without-Borders (awb) — Marketplace & Readiness",
+    page_title="Auditors-Without-Borders (awb) — Marketplace & Readiness",
     page_icon="🛡️",
     layout="wide",
 )
