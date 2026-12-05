@@ -1,14 +1,19 @@
-# Setup, Data Loader & Sidebar Filters (app.py — PART 1)
-# What this code achieves: This code sets up the Streamlit page, loads your auditor list from data/auditors.csv, and creates
-# the sidebar controls where a factory user chooses their location coordinates, compliance standard, language, audit length in # days, sorting order, and whether to add per-audit liability insurance.
+# ==============================================================================
+# PART 1: Setup, Data Loader & Sidebar Filters (app.py — Part 1)
+# What this code achieves: This code imports required packages, sets up the
+# Streamlit page layout, loads and cleans the auditor CSV from data/auditors.csv,
+# and builds the sidebar filters where a factory chooses location coordinates,
+# compliance standard, language, audit duration, sort order, and insurance.
+# ==============================================================================
+
 import pandas as pd
 import streamlit as st
 
 from matching import calculate_booking_pricing, filter_and_sort_auditors
 
-# Configure basic page layout and title
+# Configure page metadata and wide layout once at module startup
 st.set_page_config(
-    page_title="Audits-Without-Borders (awb) — Factory Booking",
+    page_title="Audits-Without-Borders (awb) — Marketplace & Readiness",
     page_icon="🛡️",
     layout="wide",
 )
@@ -16,7 +21,7 @@ st.set_page_config(
 
 @st.cache_data
 def load_auditors(csv_path: str = "data/auditors.csv") -> pd.DataFrame:
-    """Load the auditor CSV once and cache it for fast filtering."""
+    """Load the auditor CSV once, coerce numeric columns, and drop invalid rows."""
     df = pd.read_csv(csv_path)
     df["lat"] = pd.to_numeric(df["lat"], errors="coerce")
     df["lon"] = pd.to_numeric(df["lon"], errors="coerce")
@@ -29,7 +34,7 @@ def render_sidebar_filters(auditors_df: pd.DataFrame) -> dict:
     """Render sidebar inputs for factory search, sorting, and insurance options."""
     st.sidebar.header("Factory Search Filters")
 
-    # Collect unique compliance standards from the CSV so the dropdown stays in sync with data
+    # Gather unique pipe-delimited compliance standards dynamically from the CSV
     raw_standards = set()
     for entry in auditors_df["standards"].fillna(""):
         for item in str(entry).split("|"):
@@ -40,7 +45,7 @@ def render_sidebar_filters(auditors_df: pd.DataFrame) -> dict:
 
     selected_standard = st.sidebar.selectbox("Compliance Standard", options=standard_options)
 
-    # Open text input so factories can search any language without a restricted list
+    # Free-text input so factories can filter by any spoken or audit language
     selected_language = st.sidebar.text_input(
         "Auditor Language (optional)",
         placeholder="e.g., English, Twi, Mandarin, Spanish",
@@ -95,26 +100,44 @@ def render_sidebar_filters(auditors_df: pd.DataFrame) -> dict:
         "insurance_paid_by": insurance_paid_by,
     }
 
-# ---------------------------------PART 2 ---------------------------------------
-# Results Cards, Pricing Breakdown & Booking Request Form (app.py — Part 2)
-# What this code achieves: This code runs filter_and_sort_auditors and calculate_booking_pricing using the sidebar
-# choices, shows each matching auditor in a clean card with full fee transparency,
-# and lets a factory submit a booking request that is saved in the current session.
 
-def render_factory_booking_view() -> None:
+# ==============================================================================
+# PART 2: Factory Booking & Discovery View (app.py — Part 2)
+# What this code achieves: This code filters and sorts verified auditors using
+# matching.py, applies any live rate/Pro/availability updates saved in the
+# session, displays transparent pricing cards, and records booking requests.
+# ==============================================================================
+
+def _apply_session_auditor_updates(auditors_df: pd.DataFrame) -> pd.DataFrame:
+    """Merge any session edits from the Auditor Portal into the auditor table."""
+    profiles = st.session_state.get("auditor_profiles")
+    if not profiles:
+        return auditors_df
+
+    updated_df = auditors_df.copy()
+    for i, row in updated_df.iterrows():
+        aud_id = str(row["auditor_id"])
+        if aud_id in profiles:
+            prof = profiles[aud_id]
+            updated_df.at[i, "daily_rate_usd"] = float(prof["daily_rate_usd"])
+            updated_df.at[i, "pro_tier"] = bool(prof["pro_tier"])
+    return updated_df
+
+
+def render_factory_booking_view(auditors_df: pd.DataFrame | None = None) -> None:
     """Render View 1: Factory Booking & Discovery UI."""
-    st.title("Audits-Without-Borders (awb)")
-    st.caption("Direct matching between factories and APSCA-verified independent compliance auditors")
-
-    # Initialize session storage for submitted booking requests during this demo session
+    # Initialize session log for submitted booking requests during the active session
     if "booking_requests" not in st.session_state:
         st.session_state["booking_requests"] = []
 
-    auditors_df = load_auditors()
-    filters = render_sidebar_filters(auditors_df)
+    if auditors_df is None:
+        auditors_df = load_auditors()
+
+    effective_df = _apply_session_auditor_updates(auditors_df)
+    filters = render_sidebar_filters(effective_df)
 
     matches = filter_and_sort_auditors(
-        auditors_df=auditors_df,
+        auditors_df=effective_df,
         factory_coords=filters["factory_coords"],
         standard=filters["standard"],
         language=filters["language"],
@@ -124,7 +147,10 @@ def render_factory_booking_view() -> None:
     st.subheader(f"Matching Verified Auditors ({len(matches)} found)")
 
     if matches.empty:
-        st.info("No verified auditors matched your current filters. Try clearing the language filter or selecting 'All' standards.")
+        st.info(
+            "No verified auditors matched your current filters. Try clearing the "
+            "language filter or selecting 'All' standards."
+        )
     else:
         for idx, auditor in matches.iterrows():
             pricing = calculate_booking_pricing(
@@ -135,7 +161,18 @@ def render_factory_booking_view() -> None:
                 insurance_paid_by=filters["insurance_paid_by"],
             )
 
-            pro_badge = " • ⭐ Pro Tier" if str(auditor["pro_tier"]).lower() == "true" else ""
+            is_pro = str(auditor["pro_tier"]).strip().lower() == "true" or auditor["pro_tier"] is True
+            pro_badge = " • ⭐ Pro Tier" if is_pro else ""
+
+            # Check session availability if the auditor updated status in Tab 2
+            aud_id = str(auditor["auditor_id"])
+            is_available = (
+                st.session_state.get("auditor_profiles", {})
+                .get(aud_id, {})
+                .get("available_for_bookings", True)
+            )
+            avail_text = "Available" if is_available else "Currently Busy"
+
             with st.container(border=True):
                 left_col, right_col = st.columns([2, 1])
 
@@ -143,14 +180,16 @@ def render_factory_booking_view() -> None:
                     st.markdown(f"### {auditor['auditor_name']}{pro_badge}")
                     st.write(
                         f"**Hub:** {auditor['hub']} • **Distance:** {auditor['distance_km']} km • "
-                        f"**Rating:** {auditor['rating']} / 5.0"
+                        f"**Rating:** {auditor['rating']} / 5.0 • **Status:** {avail_text}"
                     )
                     st.write(f"**Standards:** {auditor['standards']}")
                     st.write(f"**Languages:** {auditor['languages']}")
 
                 with right_col:
                     st.markdown("**Transparent Pricing Breakdown**")
-                    st.write(f"Daily Rate: ${float(auditor['daily_rate_usd']):,.2f} × {filters['audit_days']}d")
+                    st.write(
+                        f"Daily Rate: ${float(auditor['daily_rate_usd']):,.2f} × {filters['audit_days']}d"
+                    )
                     st.write(f"Subtotal: ${pricing['base_subtotal']:,.2f}")
                     st.write(f"8% Factory Fee: ${pricing['factory_fee']:,.2f}")
                     if filters["include_insurance"]:
@@ -159,12 +198,17 @@ def render_factory_booking_view() -> None:
                             f"${pricing['insurance_total']:,.2f}"
                         )
                     st.markdown(f"**Factory Total: ${pricing['factory_total']:,.2f}**")
-                    st.caption(f"Auditor Net Payout (after 12% fee): ${pricing['auditor_payout']:,.2f}")
+                    st.caption(
+                        f"Auditor Net Payout (after 12% fee): ${pricing['auditor_payout']:,.2f}"
+                    )
 
-                # Expandable booking request form per auditor card
+                # Expandable booking request form unique to each auditor row
                 with st.expander(f"Request Booking with {auditor['auditor_name']}"):
                     with st.form(key=f"book_form_{auditor['auditor_id']}_{idx}"):
-                        factory_name = st.text_input("Factory / Facility Name", placeholder="e.g., Tema Apparel Works")
+                        factory_name = st.text_input(
+                            "Factory / Facility Name",
+                            placeholder="e.g., Tema Apparel Works",
+                        )
                         preferred_date = st.date_input("Preferred Start Date")
                         notes = st.text_area(
                             "Audit Scope / Notes",
@@ -174,7 +218,9 @@ def render_factory_booking_view() -> None:
 
                         if submitted:
                             if not factory_name.strip():
-                                st.warning("Please enter your factory or facility name before submitting.")
+                                st.warning(
+                                    "Please enter your factory or facility name before submitting."
+                                )
                             else:
                                 st.session_state["booking_requests"].append(
                                     {
@@ -193,29 +239,19 @@ def render_factory_booking_view() -> None:
                                     f"with {auditor['auditor_name']} (${pricing['factory_total']:,.2f} total)."
                                 )
 
-    # Show submitted requests in this session below the cards
+    # Display all booking requests submitted during the current user session
     if st.session_state["booking_requests"]:
         st.divider()
         st.subheader("Submitted Booking Requests (Session Log)")
         st.dataframe(pd.DataFrame(st.session_state["booking_requests"]), use_container_width=True)
 
 
-if __name__ == "__main__":
-    render_factory_booking_view()
-  
-# -------------------------- PART 3 ---------------------------------------
-# PART 3A
-# Tab Layout & Auditor Profile Selector (app.py — Part 3A)
-# What this code achieves: This code adds a top-level tab switcher to app.py, keeps View 1 (Factory Booking) working
-# inside the first tab, and sets up the Auditor Portal & Pro Tier tab where a demo auditor can pick their profile and load # or save updates to their availability, daily rate, Pro placement badge,
-# and per-audit insurance opt-in during the active session
-
-# ---------------------------------PART 3A --------------------------------------
-# Auditor Portal & Pro Tier UI — Profile Setup & Controls (app.py — Part 3A)
-# What this code achieves: This code sets up session storage for auditor profile updates,
-# lets an auditor pick a profile from data/auditors.csv, and renders controls for
-# availability, daily rate, Pro Tier placement, and per-audit liability insurance.
-
+# ==============================================================================
+# PART 3A: Auditor Portal & Pro Tier Controls (app.py — Part 3A)
+# What this code achieves: This code initializes session profile state for
+# auditors and provides controls to toggle booking availability, adjust daily
+# rates, enable Pro Tier placement, and opt into $25/day liability insurance.
+# ==============================================================================
 
 def _init_auditor_portal_state(auditors_df: pd.DataFrame) -> None:
     """Initialize editable auditor settings in Streamlit session state once."""
@@ -241,8 +277,8 @@ def _init_auditor_portal_state(auditors_df: pd.DataFrame) -> None:
     st.session_state["auditor_profiles"] = profiles
 
 
-def render_auditor_portal_view(auditors_df: pd.DataFrame) -> None:
-    """Render View 2: Auditor Portal, Pro Tier Placement & Per-Audit Insurance."""
+def render_auditor_portal_view(auditors_df: pd.DataFrame) -> str:
+    """Render View 2: Auditor Portal controls and return the selected auditor ID."""
     _init_auditor_portal_state(auditors_df)
     profiles = st.session_state["auditor_profiles"]
 
@@ -299,18 +335,17 @@ def render_auditor_portal_view(auditors_df: pd.DataFrame) -> None:
                 "per_audit_insurance_opt_in": bool(insurance_opt_in),
             }
             st.session_state["auditor_profiles"] = profiles
-            current = profiles[selected_id]
-            st.success(f"Updated settings for {current['auditor_name']} in this session.")
+            st.success(f"Updated settings for {profiles[selected_id]['auditor_name']} in this session.")
+
+    return selected_id
 
 
-
-# -----------------------PART 3B---------------------------
-# Payout Preview, Status Summary & Main Tab Wiring (app.py — Part 3B)
-# What this code achieves: This code previews the selected auditor's estimated net
-# payout for a sample 2-day audit after the 12% commission and optional $25/day
-# insurance, lists all auditor profile statuses in a summary table, and wires
-# Tab 1 and Tab 2 together in main().
-
+# ==============================================================================
+# PART 3B: Auditor Payout Preview & Roster Summary (app.py — Part 3B)
+# What this code achieves: This code previews the selected auditor's net payout
+# for a sample 2-day audit after the 12% commission and optional $25/day
+# insurance, and displays a roster status table for the active session.
+# ==============================================================================
 
 def _render_auditor_payout_preview(current: dict) -> None:
     """Display sample 2-day payout math and current profile summary."""
@@ -352,37 +387,12 @@ def _render_auditor_payout_preview(current: dict) -> None:
     st.dataframe(pd.DataFrame(summary_rows), use_container_width=True)
 
 
-def main() -> None:
-    """Main entry point combining Factory Booking (View 1) and Auditor Portal (View 2)."""
-    st.title("Audits-Without-Borders (awb)")
-    st.caption("Direct matching between factories and APSCA-verified independent compliance auditors")
-
-    auditors_df = load_auditors()
-    _init_auditor_portal_state(auditors_df)
-
-    tab_factory, tab_auditor = st.tabs(
-        ["Factory Booking & Discovery", "Auditor Portal & Pro Tier"]
-    )
-
-    with tab_factory:
-        render_factory_booking_view(auditors_df=auditors_df)
-
-    with tab_auditor:
-        selected_id = render_auditor_portal_view(auditors_df=auditors_df)
-        active_id = selected_id or list(st.session_state["auditor_profiles"].keys())[0]
-        _render_auditor_payout_preview(st.session_state["auditor_profiles"][active_id])
-
-
-if __name__ == "__main__":
-    main()
-    
-
-# -----------------------PART 4A---------------------------
-# Factory Readiness Passport & CAP Tracker — Setup & Tier Summary (app.py — Part 4A)
-# What this code achieves: This code sets up mock CAP items and readiness
-# passports in session state, lets users toggle the $99-$299/month SaaS tier,
-# and shows readiness metrics for the selected factory.
-
+# ==============================================================================
+# PART 4A: Factory Readiness Passport & CAP Setup (app.py — Part 4A)
+# What this code achieves: This code initializes sample Corrective Action Plans
+# (CAPs) in session state and renders the Readiness Passport score, status,
+# and progress bar for the selected factory and $99-$299/month SaaS tier.
+# ==============================================================================
 
 def _init_readiness_state() -> None:
     """Initialize mock Factory Readiness Passports and CAP items once per session."""
@@ -435,7 +445,7 @@ def _render_readiness_passport(factory_name: str, saas_tier: str, factory_caps: 
     closed_caps = sum(1 for item in factory_caps if item["status"] == "Closed")
     open_caps = total_caps - closed_caps
 
-    # Simple readiness score: 100% when all CAPs are closed; otherwise scaled by closure rate
+    # Readiness score scales by percentage of CAPs marked Closed (100% if none open)
     readiness_score = 100 if total_caps == 0 else round((closed_caps / total_caps) * 100)
     passport_status = (
         "Passport Ready"
@@ -455,12 +465,12 @@ def _render_readiness_passport(factory_name: str, saas_tier: str, factory_caps: 
     st.progress(readiness_score / 100.0)
     return readiness_score
 
-# -----------------------PART 4B---------------------------
-# CAP Status Updates, Add CAP Form & Tab 3 Wiring (app.py — Part 4B)
-# What this code achieves: This code displays active Corrective Action Plans,
-# lets users update CAP statuses or log a new CAP item in the session, and adds
-# the third tab to main() in app.py.
 
+# ==============================================================================
+# PART 4B: Interactive CAP Tracker & Add CAP Form (app.py — Part 4B)
+# What this code achieves: This code lets users filter CAPs by facility, preview
+# $99-$299/month SaaS plans, update existing CAP statuses, and log new CAPs.
+# ==============================================================================
 
 def render_readiness_cap_tracker_view() -> None:
     """Render View 3: $99-$299/mo SaaS Factory Readiness Passport & CAP Tracker."""
@@ -495,7 +505,7 @@ def render_readiness_cap_tracker_view() -> None:
     if factory_caps:
         st.dataframe(pd.DataFrame(factory_caps), use_container_width=True)
 
-        # Quick status updater for an existing CAP item
+        # Allow updating the status of any CAP item for the selected factory
         cap_lookup = {f"{c['cap_id']} — {c['finding']}": c for c in factory_caps}
         chosen_cap_label = st.selectbox("Update Status for CAP", options=list(cap_lookup.keys()))
         new_status = st.selectbox(
@@ -545,10 +555,18 @@ def render_readiness_cap_tracker_view() -> None:
                     st.rerun()
 
 
+# ==============================================================================
+# MAIN ENTRY POINT: Single 3-Tab Application Wiring
+# What this code achieves: This code sets the main app header, initializes shared
+# session state once, and renders all three views inside Streamlit tabs.
+# ==============================================================================
+
 def main() -> None:
-    """Main entry point combining Factory Booking, Auditor Portal, and Readiness Tracker."""
+    """Main entry point combining View 1, View 2, and View 3 into three tabs."""
     st.title("Audits-Without-Borders (awb)")
-    st.caption("Direct matching between factories and APSCA-verified independent compliance auditors")
+    st.caption(
+        "Direct matching between factories and APSCA-verified independent compliance auditors"
+    )
 
     auditors_df = load_auditors()
     _init_auditor_portal_state(auditors_df)
@@ -575,5 +593,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
-
