@@ -577,6 +577,20 @@ def main() -> None:
             """,
             unsafe_allow_html=True,
         )
+
+    # Load auditor dataset once and initialize shared session state for the portal
+    auditors_df = load_auditors()
+    _init_auditor_portal_state(auditors_df)
+
+    # Create the three top-level navigation tabs
+    tab_factory, tab_auditor, tab_readiness = st.tabs(
+        [
+            "Factory Booking & Discovery",
+            "Auditor Portal & Pro Tier",
+            "Factory Readiness & CAP Tracker",
+        ]
+    )
+
     with tab_factory:
         render_factory_booking_view(auditors_df=auditors_df)
 
