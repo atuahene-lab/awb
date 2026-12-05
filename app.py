@@ -563,11 +563,19 @@ def render_readiness_cap_tracker_view() -> None:
 
 def main() -> None:
     """Main entry point combining View 1, View 2, and View 3 into three tabs."""
-    st.title("Audits-Without-Borders (awb)")
-    st.caption(
-        "Direct matching between factories and APSCA-verified independent compliance auditors"
-    )
-
+    # Branded top banner so the platform identity stands out clearly above the three tabs
+    with st.container(border=True):
+        brand_left, brand_right = st.columns([4, 1])
+        with brand_left:
+            st.markdown("## 🛡️ Auditors Without Borders (`awb`)")
+            st.markdown(
+                "**Marketplace & Readiness** # — Direct matching between factories and "
+                "APSCA-verified independent compliance auditors"
+            )
+        with brand_right:
+            st.caption("3-Tab Platform")
+            st.markdown("**Booking • Portal • CAPs**")
+            
     auditors_df = load_auditors()
     _init_auditor_portal_state(auditors_df)
 
