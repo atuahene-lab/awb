@@ -563,6 +563,35 @@ def render_readiness_cap_tracker_view() -> None:
 
 def main() -> None:
     """Main entry point combining View 1, View 2, and View 3 into three tabs."""
+    # Crisp UI spacing, card elevation, and clean tab styling
+    st.markdown(
+        """
+        <style>
+            .block-container {
+                padding-top: 1.5rem;
+                padding-bottom: 2.5rem;
+                max-width: 1280px;
+            }
+            [data-testid="stMetric"] {
+                background-color: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 10px;
+                padding: 0.75rem 1rem;
+            }
+            div[data-testid="stVerticalBlockBorderWrapper"] {
+                border-radius: 12px;
+                border-color: #E2E8F0;
+            }
+            button[data-baseweb="tab"] {
+                font-weight: 600;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+    
     # Centered top banner with brand name on top and slogan directly underneath
     with st.container(border=True):
         st.markdown(
