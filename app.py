@@ -597,9 +597,9 @@ def main() -> None:
         st.markdown(
             """
             <div style="text-align: center; padding: 0.25rem 0;">
-                <h2 style="margin: 0 0 0.35rem 0;">🛡️ Auditors-Without-Borders (awb)</h2>
+                <h2 style="margin: 0 0 0.35rem 0;">🛡️ A u d i t o r s - W i t h o u t - B o r d e r s (a w b)</h2>
                 <p style="margin: 0; font-size: 1.05rem;">
-                    <strong>Marketplace Readiness</strong>
+                    <strong>Marketplace  Readiness</strong>
                 </p>
             </div>
             """,
