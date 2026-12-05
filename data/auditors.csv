@@ -1,28 +1,145 @@
 auditor_id,auditor_name,hub,lat,lon,apsca_verified,daily_rate_usd,standards,languages,pro_tier,rating
-AUD-001,Demo - Kwame Mensah,Tema Industrial Hub GH,5.6698,-0.0166,True,480,SMETA|SA8000,English|Twi,True,4.9
-AUD-002,Demo - Akosua Boateng,Accra North GH,5.6037,-0.1870,True,450,SMETA|WRAP,English|Twi|Ga,False,4.8
-AUD-003,Demo - Yaw Owusu,Kumasi Kaase GH,6.6520,-1.5890,True,430,SA8000|SMETA,English|Twi,False,4.7
-AUD-004,Demo - Efua Adjei,Takoradi Sekondi GH,4.8845,-1.7554,True,460,WRAP|SMETA,English|Fante,True,4.8
-AUD-005,Demo - Kofi Appiah,Tema Free Zones GH,5.6820,0.0120,True,510,SMETA|SA8000|WRAP,English|Twi|Ga,True,5.0
-AUD-006,Demo - Abena Osei,Accra Spintex GH,5.6350,-0.1150,True,440,SMETA,English|Twi,False,4.6
-AUD-007,Demo - Kojo Frimpong,Ashaiman GH,5.6940,-0.0360,True,420,SA8000|WRAP,English|Twi|Ewe,False,4.7
-AUD-008,Demo - Ama Darko,Kumasi Asokwa GH,6.6745,-1.6012,True,455,SMETA|WRAP,English|Twi,True,4.9
-AUD-009,Demo - Prince Tetteh,Tema Port Corridor GH,5.6500,-0.0040,True,495,SA8000|SMETA,English|Ga|Ewe,False,4.8
-AUD-010,Demo - Mei Lin,Shenzhen Baoan CN,22.5550,113.8830,True,560,SMETA|SA8000|WRAP,Mandarin|Cantonese|English,True,4.9
-AUD-011,Demo - Wei Zhang,Dongguan Humen CN,22.8200,113.6700,True,520,SMETA|WRAP,Mandarin|Cantonese,False,4.8
-AUD-012,Demo - Jing Chen,Guangzhou Panyu CN,22.9370,113.3840,True,540,SA8000|SMETA,Mandarin|Cantonese|English,True,4.9
-AUD-013,Demo - Hao Liu,Ningbo Beilun CN,29.9320,121.8440,True,530,SMETA|WRAP,Mandarin|English,False,4.7
-AUD-014,Demo - Xuan Wu,Suzhou Kunshan CN,31.3840,120.9810,True,575,SMETA|SA8000|WRAP,Mandarin|English,True,5.0
-AUD-015,Demo - Tariq Rahman,Dhaka Gazipur BD,23.9999,90.4203,True,440,SMETA|WRAP|SA8000,Bengali|English,True,4.9
-AUD-016,Demo - Nadia Islam,Chittagong CEPZ BD,22.3130,91.7970,True,425,WRAP|SMETA,Bengali|English,False,4.7
-AUD-017,Demo - Farhan Ahmed,Dhaka Savar BD,23.8583,90.2667,True,450,SMETA|SA8000,Bengali|English,False,4.8
-AUD-018,Demo - Tanvi Patel,Surat Sachin IN,21.1150,72.8750,True,465,SMETA|SA8000|WRAP,Gujarati|Hindi|English,True,4.9
-AUD-019,Demo - Rohan Kulkarni,Bengaluru Peenya IN,13.0280,77.5190,True,490,SMETA|WRAP,Kannada|Hindi|English,False,4.8
-AUD-020,Demo - Kavita Nair,Tiruppur Apparel IN,11.1085,77.3411,True,455,WRAP|SA8000|SMETA,Tamil|English,True,4.9
-AUD-021,Demo - Aravind Sharma,Pune Pimpri-Chinchwad IN,18.6298,73.7997,True,475,SA8000|SMETA,Marathi|Hindi|English,False,4.7
-AUD-022,Demo - Minh Nguyen,Ho Chi Minh Binh Duong VN,10.9804,106.6519,True,485,SMETA|WRAP|SA8000,Vietnamese|English,True,4.9
-AUD-023,Demo - Lan Tran,Hai Phong Dinh Vu VN,20.8449,106.7550,True,460,SMETA|WRAP,Vietnamese|English,False,4.8
-AUD-024,Demo - Duc Pham,Long An Duc Hoa VN,10.8180,106.3420,True,470,SA8000|SMETA,Vietnamese|English,False,4.7
-AUD-025,Demo - Sofia Morales,Monterrey Apodaca MX,25.7790,-100.1860,True,550,SMETA|WRAP|SA8000,Spanish|English,True,4.9
-AUD-026,Demo - Diego Herrera,Guadalajara Zapopan MX,20.7214,-103.3918,True,525,SMETA|SA8000,Spanish|English,False,4.8
-AUD-027,Demo - Camila Vargas,Tijuana Otay MX,32.5360,-116.9650,True,540,WRAP|SMETA,Spanish|English,True,4.8
+AUD-001,Demo - Kwame Mensah,Tema GH,5.6823,-0.0593,True,430,WRAP|BSCI|SMETA,English|Twi,True,4.8
+AUD-002,Demo - Abena Osei,Tema GH,5.6857,0.0187,True,395,SA8000|ISO14001|SMETA,English|Twi,False,4.4
+AUD-003,Demo - Kofi Boateng,Tema GH,5.6445,-0.0161,True,385,SMETA|SA8000,English|Twi|Ga,False,4.8
+AUD-004,Demo - Efua Owusu,Tema GH,5.6738,-0.0418,True,485,SA8000|BSCI,English|Twi,True,4.8
+AUD-005,Demo - Yaw Asante,Tema GH,5.6554,-0.0476,True,550,HIGG|SLCP|WRAP,English|Twi,False,4.5
+AUD-006,Demo - Akosua Darko,Tema GH,5.6335,0.0147,True,490,BSCI|SEDEX|SMETA,English|Twi|Ga,False,4.7
+AUD-007,Demo - Amara Nkrumah,Accra GH,5.5699,-0.149,True,415,SMETA|SLCP|HIGG,English|Ga|Twi,True,4.8
+AUD-008,Demo - Kojo Appiah,Accra GH,5.6363,-0.18,True,525,WRAP|BSCI|SMETA,English|Ga|Twi,False,4.5
+AUD-009,Demo - Esi Tetteh,Accra GH,5.5847,-0.2248,True,440,HIGG|SLCP|WRAP,English|Ga,False,4.6
+AUD-010,Demo - Nana Agyeman,Accra GH,5.6159,-0.1992,True,465,SMETA|WRAP,English|Ga|Twi,True,4.6
+AUD-011,Demo - Selorm Quansah,Accra GH,5.643,-0.1737,True,510,WRAP|BSCI|SMETA,English|Ga|Twi,False,4.8
+AUD-012,Demo - Adwoa Frimpong,Kumasi GH,6.6582,-1.6352,True,520,SMETA|SA8000,English|Twi,False,4.8
+AUD-013,Demo - Kwabena Sarpong,Kumasi GH,6.7194,-1.5996,False,395,SA8000|ISO14001|SMETA,English|Twi,False,4.6
+AUD-014,Demo - Mavis Boadu,Kumasi GH,6.6495,-1.5872,True,450,WRAP|BSCI|SMETA,English|Twi,False,4.8
+AUD-015,Demo - Osei Bonsu,Kumasi GH,6.6791,-1.5871,True,435,HIGG|SLCP|WRAP,English|Twi,False,4.5
+AUD-016,Demo - Chinedu Okafor,Lagos NG,6.5299,3.3578,True,535,SA8000|BSCI,English|Yoruba,True,4.6
+AUD-017,Demo - Funmilayo Adeyemi,Lagos NG,6.5692,3.3466,True,520,SMETA|WRAP,English|Yoruba,False,4.5
+AUD-018,Demo - Tunde Bakare,Lagos NG,6.4938,3.3954,True,540,HIGG|SLCP|WRAP,English|Yoruba,False,4.8
+AUD-019,Demo - Ngozi Eze,Lagos NG,6.5215,3.3568,True,530,HIGG|SLCP|WRAP,English|Yoruba|Igbo,True,4.8
+AUD-020,Demo - Babatunde Lawal,Lagos NG,6.5408,3.3825,True,475,SA8000|BSCI,English|Yoruba,False,4.6
+AUD-021,Demo - Wanjiku Kamau,Nairobi KE,-1.3229,36.7772,True,545,ISO45001|SMETA,English|Swahili|Kikuyu,False,4.9
+AUD-022,Demo - Otieno Odhiambo,Nairobi KE,-1.2914,36.7865,True,530,SMETA|SA8000,English|Swahili|Kikuyu,True,4.5
+AUD-023,Demo - Amina Hassan,Nairobi KE,-1.3034,36.7914,True,590,SMETA|SLCP|HIGG,English|Swahili,False,4.8
+AUD-024,Demo - David Mwangi,Nairobi KE,-1.2931,36.787,True,480,WRAP|BSCI|SMETA,English|Swahili,False,4.4
+AUD-025,Demo - Grace Njeri,Nairobi KE,-1.2581,36.8621,True,425,BSCI|SEDEX|SMETA,English|Swahili,True,5.0
+AUD-026,Demo - Thabo Mokoena,Johannesburg ZA,-26.2012,28.0136,False,640,SA8000|BSCI,English|Zulu,False,4.6
+AUD-027,Demo - Lerato Dlamini,Johannesburg ZA,-26.1706,28.0404,True,530,ISO45001|SMETA,English|Zulu|Afrikaans,False,4.8
+AUD-028,Demo - Pieter Van Der Merwe,Johannesburg ZA,-26.1849,28.0382,True,640,SA8000|SMETA|ICS,English|Zulu,True,4.9
+AUD-029,Demo - Zanele Khumalo,Johannesburg ZA,-26.2085,28.0246,True,495,HIGG|SLCP|WRAP,English|Zulu|Afrikaans,False,4.7
+AUD-030,Demo - Youssef Benali,Casablanca MA,33.5811,-7.6342,True,590,SMETA|SA8000,Arabic|French,False,4.4
+AUD-031,Demo - Salma El Idrissi,Casablanca MA,33.5309,-7.6051,True,555,ISO45001|SMETA,Arabic|French|English,True,4.7
+AUD-032,Demo - Karim Tazi,Casablanca MA,33.5766,-7.5697,True,625,SMETA|SA8000,Arabic|French,False,4.5
+AUD-033,Demo - Nadia Bennani,Casablanca MA,33.5707,-7.5982,True,470,SA8000|BSCI,Arabic|French,False,4.7
+AUD-034,Demo - Omar Farouk,Cairo EG,30.0414,31.2563,True,560,SA8000|BSCI,Arabic|English,True,4.6
+AUD-035,Demo - Mariam Mansour,Cairo EG,30.0299,31.2683,True,475,SA8000|SMETA|ICS,Arabic|English|French,False,4.7
+AUD-036,Demo - Tariq Abdelrahman,Cairo EG,30.0374,31.2158,True,475,BSCI|SEDEX|SMETA,Arabic|English,False,4.9
+AUD-037,Demo - Heba El-Sayed,Cairo EG,30.0764,31.1995,True,555,ISO45001|SMETA,Arabic|English,True,5.0
+AUD-038,Demo - Tanvir Ahmed,Dhaka BD,23.8487,90.4439,True,370,HIGG|SLCP|WRAP,Bengali|English,False,4.5
+AUD-039,Demo - Nusrat Jahan,Dhaka BD,23.8014,90.3728,False,405,SMETA|SA8000,Bengali|English,False,5.0
+AUD-040,Demo - Mahmudul Hasan,Dhaka BD,23.836,90.3932,True,460,WRAP|BSCI|SMETA,Bengali|English|Hindi,True,4.8
+AUD-041,Demo - Farhana Rahman,Dhaka BD,23.7792,90.3942,True,505,HIGG|SLCP|WRAP,Bengali|English|Hindi,False,4.7
+AUD-042,Demo - Sajid Karim,Dhaka BD,23.8326,90.3726,True,440,SMETA|SA8000,Bengali|English|Hindi,False,4.5
+AUD-043,Demo - Tasnim Akter,Dhaka BD,23.8518,90.3747,True,370,SMETA|SLCP|HIGG,Bengali|English,True,4.8
+AUD-044,Demo - Rashedul Islam,Chattogram BD,22.3331,91.749,True,470,SMETA|SLCP|HIGG,Bengali|English|Chittagonian,False,4.8
+AUD-045,Demo - Sharmin Sultana,Chattogram BD,22.3676,91.7759,True,425,SA8000|ISO14001|SMETA,Bengali|English,False,5.0
+AUD-046,Demo - Mizanur Rahman,Chattogram BD,22.3303,91.8027,True,370,SMETA|WRAP,Bengali|English,True,4.8
+AUD-047,Demo - Tahmina Chowdhury,Chattogram BD,22.3389,91.7667,True,450,SMETA|WRAP,Bengali|English,False,4.7
+AUD-048,Demo - Arun Subramanian,Tiruppur IN,11.1534,77.3857,True,375,ISO45001|SMETA,Tamil|English|Hindi,False,4.6
+AUD-049,Demo - Priya Sundaram,Tiruppur IN,11.1475,77.3754,True,520,SA8000|ISO14001|SMETA,Tamil|English,True,4.5
+AUD-050,Demo - Karthik Velmurugan,Tiruppur IN,11.1385,77.3594,True,470,WRAP|BSCI|SMETA,Tamil|English,False,4.8
+AUD-051,Demo - Meena Natarajan,Tiruppur IN,11.1134,77.38,True,380,WRAP|BSCI|SMETA,Tamil|English,False,4.5
+AUD-052,Demo - Suresh Kannan,Tiruppur IN,11.0731,77.3459,False,410,SMETA|SA8000,Tamil|English,False,4.8
+AUD-053,Demo - Vikram Rao,Bengaluru IN,12.9449,77.6067,True,455,SA8000|BSCI,Kannada|English,False,4.9
+AUD-054,Demo - Ananya Hegde,Bengaluru IN,13.0027,77.5579,True,485,WRAP|BSCI|SMETA,Kannada|English,False,4.4
+AUD-055,Demo - Rohan Kulkarni,Bengaluru IN,12.996,77.6069,True,450,BSCI|SEDEX|SMETA,Kannada|English|Hindi,True,4.8
+AUD-056,Demo - Deepa Menon,Bengaluru IN,12.9771,77.5597,True,590,SA8000|ISO14001|SMETA,Kannada|English|Hindi,False,4.4
+AUD-057,Demo - Siddharth Nair,Bengaluru IN,12.9598,77.5993,True,485,SMETA|WRAP,Kannada|English,False,4.6
+AUD-058,Demo - Rajesh Deshmukh,Mumbai IN,19.115,72.9202,True,430,SA8000|SMETA|ICS,Marathi|Hindi,True,4.8
+AUD-059,Demo - Sneha Joshi,Mumbai IN,19.091,72.8645,True,540,SMETA|SA8000,Marathi|Hindi|English,False,4.8
+AUD-060,Demo - Nikhil Shah,Mumbai IN,19.1143,72.854,True,455,SMETA|WRAP,Marathi|Hindi,False,4.4
+AUD-061,Demo - Pooja Patwardhan,Mumbai IN,19.0973,72.8626,True,615,WRAP|BSCI|SMETA,Marathi|Hindi,True,4.5
+AUD-062,Demo - Minh Nguyen,Ho Chi Minh City VN,10.8412,106.6191,True,395,SA8000|ISO14001|SMETA,Vietnamese|English,False,4.5
+AUD-063,Demo - Linh Tran,Ho Chi Minh City VN,10.8608,106.6162,True,545,SMETA|SA8000,Vietnamese|English,False,4.4
+AUD-064,Demo - Duc Le,Ho Chi Minh City VN,10.7955,106.6142,True,555,WRAP|BSCI|SMETA,Vietnamese|English,True,4.8
+AUD-065,Demo - Trang Pham,Ho Chi Minh City VN,10.8141,106.673,False,490,ISO45001|SMETA,Vietnamese|English,False,4.9
+AUD-066,Demo - Huy Hoang,Ho Chi Minh City VN,10.8016,106.637,True,575,BSCI|SEDEX|SMETA,Vietnamese|English,False,4.8
+AUD-067,Demo - Anh Vu,Hanoi VN,21.0139,105.86,True,460,ISO45001|SMETA,Vietnamese|English,True,4.6
+AUD-068,Demo - Thao Do,Hanoi VN,21.0347,105.8121,True,510,WRAP|BSCI|SMETA,Vietnamese|English|Korean,False,5.0
+AUD-069,Demo - Quang Bui,Hanoi VN,21.0313,105.8539,True,515,BSCI|SEDEX|SMETA,Vietnamese|English,False,4.7
+AUD-070,Demo - Mai Dang,Hanoi VN,21.0682,105.8721,True,490,SMETA|SA8000,Vietnamese|English|Korean,True,4.9
+AUD-071,Demo - Budi Santoso,Jakarta ID,-6.2082,106.8606,True,430,ISO45001|SMETA,Indonesian|English|Javanese,False,4.5
+AUD-072,Demo - Siti Rahmawati,Jakarta ID,-6.216,106.8852,True,490,HIGG|SLCP|WRAP,Indonesian|English|Javanese,False,4.7
+AUD-073,Demo - Agus Wijaya,Jakarta ID,-6.2173,106.8756,True,425,SMETA|SA8000,Indonesian|English,True,4.9
+AUD-074,Demo - Dewi Lestari,Jakarta ID,-6.1992,106.8296,True,450,SMETA|SLCP|HIGG,Indonesian|English|Javanese,False,4.7
+AUD-075,Demo - Rizky Pratama,Jakarta ID,-6.1727,106.8722,True,400,ISO45001|SMETA,Indonesian|English,False,4.7
+AUD-076,Demo - Sokha Chan,Phnom Penh KH,11.5684,104.9134,True,480,SA8000|ISO14001|SMETA,Khmer|English|Mandarin,True,4.6
+AUD-077,Demo - Bopha Meas,Phnom Penh KH,11.584,104.8965,True,355,WRAP|BSCI|SMETA,Khmer|English|Mandarin,False,4.9
+AUD-078,Demo - Vannak Chea,Phnom Penh KH,11.518,104.9205,False,450,ISO45001|SMETA,Khmer|English|Mandarin,False,4.8
+AUD-079,Demo - Channary Lim,Phnom Penh KH,11.5559,104.9052,True,455,HIGG|SLCP|WRAP,Khmer|English,True,4.9
+AUD-080,Demo - Wei Chen,Shenzhen CN,22.5178,114.0853,True,645,SMETA|SLCP|HIGG,Mandarin|Cantonese,False,4.7
+AUD-081,Demo - Mei Lin,Shenzhen CN,22.5807,114.0238,True,510,SA8000|SMETA|ICS,Mandarin|Cantonese|English,False,4.7
+AUD-082,Demo - Jian Zhang,Shenzhen CN,22.5484,114.0415,True,660,SA8000|ISO14001|SMETA,Mandarin|Cantonese|English,True,4.9
+AUD-083,Demo - Xiao Wang,Shenzhen CN,22.5784,114.0513,True,700,SA8000|BSCI,Mandarin|Cantonese,False,4.8
+AUD-084,Demo - Li Liu,Shenzhen CN,22.5408,114.0362,True,540,WRAP|BSCI|SMETA,Mandarin|Cantonese|English,False,4.7
+AUD-085,Demo - Hao Zhou,Shanghai CN,31.2069,121.4683,True,705,SA8000|SMETA|ICS,Mandarin|English,True,4.6
+AUD-086,Demo - Yan Wu,Shanghai CN,31.2658,121.436,True,560,SMETA|WRAP,Mandarin|English|Japanese,False,4.5
+AUD-087,Demo - Jun Xu,Shanghai CN,31.2047,121.466,True,605,WRAP|BSCI|SMETA,Mandarin|English,False,4.4
+AUD-088,Demo - Jing Sun,Shanghai CN,31.2604,121.4638,True,720,WRAP|BSCI|SMETA,Mandarin|English|Japanese,True,4.6
+AUD-089,Demo - Ji-Hoon Kim,Seoul KR,37.522,126.9647,True,785,SMETA|SA8000,Korean|English|Mandarin,False,4.8
+AUD-090,Demo - Seo-Yeon Park,Seoul KR,37.5707,126.9873,True,640,SMETA|WRAP,Korean|English,False,4.7
+AUD-091,Demo - Min-Jun Lee,Seoul KR,37.5241,126.9633,False,765,SA8000|SMETA|ICS,Korean|English|Mandarin,False,4.5
+AUD-092,Demo - Emre Yilmaz,Istanbul TR,41.0053,28.9449,True,645,SA8000|SMETA|ICS,Turkish|English,False,4.8
+AUD-093,Demo - Zeynep Kaya,Istanbul TR,41.0229,28.941,True,595,SA8000|BSCI,Turkish|English,False,4.4
+AUD-094,Demo - Can Demir,Istanbul TR,40.9973,28.9524,True,570,ISO45001|SMETA,Turkish|English,True,4.9
+AUD-095,Demo - Elif Sahin,Istanbul TR,41.0381,28.9561,True,510,ISO45001|SMETA,Turkish|English|German,False,4.7
+AUD-096,Demo - Burak Celik,Istanbul TR,41.0532,28.9649,True,655,BSCI|SEDEX|SMETA,Turkish|English,False,5.0
+AUD-097,Demo - Tiago Ferreira,Porto PT,41.1308,-8.6723,True,590,SA8000|BSCI,Portuguese|English,True,4.8
+AUD-098,Demo - Ines Costa,Porto PT,41.1637,-8.6545,True,740,SA8000|SMETA|ICS,Portuguese|English,False,4.8
+AUD-099,Demo - Diogo Pereira,Porto PT,41.1996,-8.6094,True,760,BSCI|SEDEX|SMETA,Portuguese|English,False,4.5
+AUD-100,Demo - Mariana Silva,Porto PT,41.1152,-8.646,True,735,SMETA|SLCP|HIGG,Portuguese|English,True,5.0
+AUD-101,Demo - Luca Rossi,Milan IT,45.437,9.1983,True,870,WRAP|BSCI|SMETA,Italian|English,False,4.8
+AUD-102,Demo - Giulia Bianchi,Milan IT,45.4463,9.2066,True,860,SMETA|SA8000,Italian|English,False,4.6
+AUD-103,Demo - Marco Conti,Milan IT,45.4578,9.1784,True,770,SMETA|WRAP,Italian|English,True,4.9
+AUD-104,Demo - Chiara Romano,Milan IT,45.4932,9.1545,False,910,ISO45001|SMETA,Italian|English|French,False,4.5
+AUD-105,Demo - Lukas Weber,Frankfurt DE,50.0818,8.6841,True,875,SA8000|ISO14001|SMETA,German|English|French,False,4.9
+AUD-106,Demo - Hannah Fischer,Frankfurt DE,50.1077,8.7114,True,860,SMETA|SA8000,German|English,True,4.9
+AUD-107,Demo - Jonas Becker,Frankfurt DE,50.0737,8.7164,True,755,WRAP|BSCI|SMETA,German|English|French,False,4.8
+AUD-108,Demo - Sophia Wagner,Frankfurt DE,50.1,8.6397,True,935,ISO45001|SMETA,German|English,False,4.5
+AUD-109,Demo - Piotr Kowalski,Warsaw PL,52.2565,20.9978,True,730,SA8000|ISO14001|SMETA,Polish|English|German,True,4.4
+AUD-110,Demo - Anna Nowak,Warsaw PL,52.27,20.9749,True,695,SMETA|SLCP|HIGG,Polish|English|German,False,4.9
+AUD-111,Demo - Marek Zielinski,Warsaw PL,52.2469,21.0253,True,640,SMETA|SLCP|HIGG,Polish|English,False,4.6
+AUD-112,Demo - Oliver Bennett,London UK,51.4986,-0.1507,True,890,BSCI|SEDEX|SMETA,English|French,True,4.7
+AUD-113,Demo - Charlotte Hughes,London UK,51.4931,-0.0829,True,855,SMETA|WRAP,English|French|Spanish,False,4.7
+AUD-114,Demo - Liam Patel,London UK,51.4898,-0.1519,True,905,WRAP|BSCI|SMETA,English|French,False,4.8
+AUD-115,Demo - Carlos Ramirez,Houston US,29.801,-95.3527,True,705,BSCI|SEDEX|SMETA,English|Spanish,True,4.8
+AUD-116,Demo - Jordan Taylor,Houston US,29.8033,-95.3676,True,735,BSCI|SEDEX|SMETA,English|Spanish,False,4.6
+AUD-117,Demo - Elena Morales,Houston US,29.7479,-95.3876,False,860,SA8000|BSCI,English|Spanish,False,4.4
+AUD-118,Demo - Lan Tran,Hai Phong Dinh Vu VN,20.8449,106.7550,True,460,SMETA|WRAP,Vietnamese|English,False,4.8
+AUD-119,Demo - Duc Pham,Long An Duc Hoa VN,10.8180,106.3420,True,470,SA8000|SMETA,Vietnamese|English,False,4.7
+AUD-120,Demo - Sofia Morales,Monterrey Apodaca MX,25.7790,-100.1860,True,550,SMETA|WRAP|SA8000,Spanish|English,True,4.9
+AUD-121,Demo - Diego Herrera,Guadalajara Zapopan MX,20.7214,-103.3918,True,525,SMETA|SA8000,Spanish|English,False,4.8
+AUD-122,Demo - Camila Vargas,Tijuana Otay MX,32.5360,-116.9650,True,540,WRAP|SMETA,Spanish|English,True,4.8
+AUD-123,Demo - Kwame Mensah,Tema Industrial Hub GH,5.6698,-0.0166,True,480,SMETA|SA8000,English|Twi,True,4.9
+AUD-124,Demo - Akosua Boateng,Accra North GH,5.6037,-0.1870,True,450,SMETA|WRAP,English|Twi|Ga,False,4.8
+AUD-125,Demo - Yaw Owusu,Kumasi Kaase GH,6.6520,-1.5890,True,430,SA8000|SMETA,English|Twi,False,4.7
+AUD-126,Demo - Efua Adjei,Takoradi Sekondi GH,4.8845,-1.7554,True,460,WRAP|SMETA,English|Fante,True,4.8
+AUD-127,Demo - Kofi Appiah,Tema Free Zones GH,5.6820,0.0120,True,510,SMETA|SA8000|WRAP,English|Twi|Ga,True,5.0
+AUD-128,Demo - Abena Osei,Accra Spintex GH,5.6350,-0.1150,True,440,SMETA,English|Twi,False,4.6
+AUD-129,Demo - Kojo Frimpong,Ashaiman GH,5.6940,-0.0360,True,420,SA8000|WRAP,English|Twi|Ewe,False,4.7
+AUD-130,Demo - Ama Darko,Kumasi Asokwa GH,6.6745,-1.6012,True,455,SMETA|WRAP,English|Twi,True,4.9
+AUD-131,Demo - Prince Tetteh,Tema Port Corridor GH,5.6500,-0.0040,True,495,SA8000|SMETA,English|Ga|Ewe,False,4.8
+AUD-132,Demo - Mei Lin,Shenzhen Baoan CN,22.5550,113.8830,True,560,SMETA|SA8000|WRAP,Mandarin|Cantonese|English,True,4.9
+AUD-133,Demo - Wei Zhang,Dongguan Humen CN,22.8200,113.6700,True,520,SMETA|WRAP,Mandarin|Cantonese,False,4.8
+AUD-134,Demo - Jing Chen,Guangzhou Panyu CN,22.9370,113.3840,True,540,SA8000|SMETA,Mandarin|Cantonese|English,True,4.9
+AUD-135,Demo - Hao Liu,Ningbo Beilun CN,29.9320,121.8440,True,530,SMETA|WRAP,Mandarin|English,False,4.7
+AUD-136,Demo - Xuan Wu,Suzhou Kunshan CN,31.3840,120.9810,True,575,SMETA|SA8000|WRAP,Mandarin|English,True,5.0
+AUD-137,Demo - Tariq Rahman,Dhaka Gazipur BD,23.9999,90.4203,True,440,SMETA|WRAP|SA8000,Bengali|English,True,4.9
+AUD-138,Demo - Nadia Islam,Chittagong CEPZ BD,22.3130,91.7970,True,425,WRAP|SMETA,Bengali|English,False,4.7
+AUD-139,Demo - Farhan Ahmed,Dhaka Savar BD,23.8583,90.2667,True,450,SMETA|SA8000,Bengali|English,False,4.8
+AUD-140,Demo - Tanvi Patel,Surat Sachin IN,21.1150,72.8750,True,465,SMETA|SA8000|WRAP,Gujarati|Hindi|English,True,4.9
+AUD-141,Demo - Rohan Kulkarni,Bengaluru Peenya IN,13.0280,77.5190,True,490,SMETA|WRAP,Kannada|Hindi|English,False,4.8
+AUD-142,Demo - Kavita Nair,Tiruppur Apparel IN,11.1085,77.3411,True,455,WRAP|SA8000|SMETA,Tamil|English,True,4.9
+AUD-143,Demo - Aravind Sharma,Pune Pimpri-Chinchwad IN,18.6298,73.7997,True,475,SA8000|SMETA,Marathi|Hindi|English,False,4.7
+AUD-144,Demo - Minh Nguyen,Ho Chi Minh Binh Duong VN,10.9804,106.6519,True,485,SMETA|WRAP|SA8000,Vietnamese|English,True,4.9
