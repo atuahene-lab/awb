@@ -568,12 +568,13 @@ def main() -> None:
         brand_left, brand_right = st.columns([4, 1])
         with brand_left:
             st.markdown("## 🛡️ Auditors-Without-Borders (awb)")
-            st.markdown(
-                "**Marketplace & Readiness**" #— Direct matching between factories and APSCA-verified independent compliance auditors"
+            # st.markdown(
+                # "**Marketplace & Readiness**" #— Direct matching between factories and APSCA-verified independent compliance auditors"
             )
-        with brand_right:
-            st.caption("3-Tab Platform")
-            st.markdown("**Booking • Portal • CAPs**")
+       with brand_center:
+            "**Marketplace & Readiness**"
+            # st.caption("3-Tab Platform")
+            # st.markdown("**Booking • Portal • CAPs**")
             
     auditors_df = load_auditors()
     _init_auditor_portal_state(auditors_df)
