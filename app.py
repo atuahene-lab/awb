@@ -570,8 +570,7 @@ def main() -> None:
             <div style="text-align: center; padding: 0.25rem 0;">
                 <h2 style="margin: 0 0 0.35rem 0;">🛡️ Auditors-Without-Borders (awb)</h2>
                 <p style="margin: 0; font-size: 1.05rem;">
-                    <strong>Marketplace &amp; Readiness</strong> — Direct matching between factories
-                    and APSCA-verified independent compliance auditors
+                    <strong>Marketplace &amp; Readiness</strong>
                 </p>
             </div>
             """,
