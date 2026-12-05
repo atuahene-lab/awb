@@ -567,7 +567,7 @@ def main() -> None:
     with st.container(border=True):
         brand_left, brand_right = st.columns([4, 1])
         with brand_left:
-            st.markdown("## 🛡️ Auditors Without Borders (`awb`)")
+            st.markdown("## 🛡️ Auditors-Without-Borders (awb)")
             st.markdown(
                 "**Marketplace & Readiness**" #— Direct matching between factories and APSCA-verified independent compliance auditors"
             )
