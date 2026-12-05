@@ -1,4 +1,4 @@
-# ===================================================================================
+# ======================================================================================
 # PART 1: Auditor Verification, Filtering & Distance/Standard Sorting
 # (matching.py — Part 1)
 # What this code achieves: This code takes your list of auditors, keeps only
@@ -84,14 +84,14 @@ def filter_and_sort_auditors(
     return df.reset_index(drop=True)
 
 
-# ==============================================================================
+# ========================================================================================
 # PART 2: Split-Commission & Per-Audit Insurance Pricing Engine
 # (matching.py — Part 2)
 # What this code achieves: This code calculates the exact dollar figures for an
 # audit booking—computing the base subtotal, adding the 8% factory fee, deducting
 # the 12% auditor commission, and applying optional $25/day liability insurance
 # to either the factory or the auditor side when opted in.
-# ==============================================================================
+# =========================================================================================
 
 def calculate_booking_pricing(
     daily_rate: float,
@@ -140,13 +140,13 @@ def calculate_booking_pricing(
     }
 
 
-# ==============================================================================
+# ====================================================================================
 # PART 3: Pytest Unit Tests for matching.py
 # What this code achieves: This code runs automated pytest checks on sample
 # auditor data to verify filtering, standard sorting, distance calculation,
 # 8%/12% commission math, and per-audit insurance totals whenever you run
 # `pytest` in your terminal.
-# ==============================================================================
+# ===================================================================================
 
 @pytest.fixture
 def sample_auditors() -> pd.DataFrame:
